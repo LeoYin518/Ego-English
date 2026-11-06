@@ -14,9 +14,9 @@ export class UserController {
   }
 
   @Get()
-  findAll() {
-    const result = this.prisma.getTest();
-    return this.response.success(result);
+  async findAll() {
+    const data = await this.prisma.user.findMany();
+    return this.response.success(data);
   }
 
   @Get(':id')
