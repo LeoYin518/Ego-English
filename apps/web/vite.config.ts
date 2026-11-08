@@ -12,6 +12,12 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   server: {
     port: Config.ports.web ?? 8080,
+    proxy: {
+      '/api': {
+        target: `http://localhost:${Config.ports.server}`,
+        changeOrigin: true,
+      }
+    }
   },
   plugins: [
     vue(),
