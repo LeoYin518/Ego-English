@@ -18,6 +18,7 @@
         </div>
         <div class="flex items-center gap-2 pt-10">
           <button
+            @click="showLogin"
             class="bg-indigo-700 text-white rounded-[100px] px-4 py-2 cursor-pointer text-sm block w-30 h-10"
           >
             立即学习
@@ -68,7 +69,7 @@
       <div
         class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-indigo-200/30 rounded-full blur-3xl"
       />
-      <div class="relative z-10">
+      <div class="relative z-10 text-intro">
         <span
           class="inline-block text-core px-4 py-1.5 bg-indigo-100 text-indigo-600 text-sm font-medium rounded-full mb-4"
           >✨ 核心优势</span
@@ -128,10 +129,14 @@
 </template>
 
 <script setup lang="ts">
+import { useLogin } from "@/hooks/useLogin.ts";
 import Hologram from "./components/Hologram.vue";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { onMounted, reactive } from "vue";
+
+const { login } = useLogin();
+
 gsap.registerPlugin(ScrollTrigger);
 const stats = reactive([
   { value: 0, suffix: "+", label: "累计学员", target: 1000000 },
@@ -160,13 +165,37 @@ const abouts = reactive([
 ]);
 
 const initProject = () => {
+  // 数字动态
   stats.forEach((item) => {
     gsap.to(item, {
       value: item.target,
-      duration: 2,
+      duration: 1.5,
       ease: "power4.out",
+      modifiers: {
+        value: (v) => Math.round(v), // 或 gsap.utils.snap(1)
+      },
     });
   });
+  // 重新定义英语学习方式文本
+  gsap.fromTo(
+    ".text-intro",
+    {
+      opacity: 0,
+      y: 40,
+    },
+    {
+      opacity: 1,
+      y: 0,
+      duration: 0.5,
+      ease: "power4.out",
+      scrollTrigger: {
+        trigger: ".cards-container",
+        start: "top 80%",
+      },
+    },
+  );
+
+  // 卡片
   const cards = gsap.utils.toArray(".about-card") as HTMLElement[];
   cards.forEach((item, index) => {
     gsap.fromTo(
@@ -188,6 +217,10 @@ const initProject = () => {
       },
     );
   });
+};
+
+const showLogin = () => {
+  login();
 };
 
 onMounted(() => {
