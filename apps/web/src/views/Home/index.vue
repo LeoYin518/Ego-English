@@ -129,14 +129,18 @@
 
 <script setup lang="ts">
 import Hologram from "./components/Hologram.vue";
-const stats = [
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { onMounted, reactive } from "vue";
+gsap.registerPlugin(ScrollTrigger);
+const stats = reactive([
   { value: 0, suffix: "+", label: "累计学员", target: 1000000 },
   { value: 0, suffix: "+", label: "精品课程", target: 500 },
   { value: 0, suffix: "%", label: "学员满意度", target: 98 },
   { value: 0, suffix: "+", label: "学习时长(小时)", target: 5000000 },
-];
+]);
 
-const abouts = [
+const abouts = reactive([
   {
     icon: "🖼️",
     title: "AI情境学习",
@@ -153,5 +157,40 @@ const abouts = [
     title: "科学词汇记忆",
     content: "基于艾宾浩斯遗忘曲线，智能安排复习计划，让单词真正记住。",
   },
-];
+]);
+
+const initProject = () => {
+  stats.forEach((item) => {
+    gsap.to(item, {
+      value: item.target,
+      duration: 2,
+      ease: "power4.out",
+    });
+  });
+  const cards = gsap.utils.toArray(".about-card") as HTMLElement[];
+  cards.forEach((item, index) => {
+    gsap.fromTo(
+      item,
+      {
+        opacity: 0,
+        y: 40,
+      },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.2,
+        ease: "power2.out",
+        delay: index * 0.08,
+        scrollTrigger: {
+          trigger: ".cards-container",
+          start: "top 75%",
+        },
+      },
+    );
+  });
+};
+
+onMounted(() => {
+  initProject();
+});
 </script>
