@@ -1,24 +1,17 @@
 import { Injectable } from '@nestjs/common';
-import type { UserLogin, UserRegister } from '@en/common/user/index.js';
+import type { Token, TokenPayload, UserLogin, UserRegister } from '@en/common/user/index.js';
 import { PrismaService, ResponseService } from '@libs/shared';
 import type { Prisma } from '@libs/shared/generated/prisma/client.js';
-const userSelect =  {
-  id: true,
-  name: true,
-  email: true,
-  phone: true,
-  address: true,
-  avatar: true,
-  createdAt: true,
-  updatedAt: true,
-  lastLoginAt: true,
-  wordNumber: true,
-  dayNumber: true,
-}
+import { AuthService } from '../auth/auth.service.js';
+import { UserSelect } from './user.select.js';
+import { JwtService } from '@nestjs/jwt';
+
 @Injectable()
 export class UserService {
   constructor(private readonly prisma: PrismaService,
-    private readonly responseService: ResponseService
+    private readonly responseService: ResponseService,
+    private readonly authService: AuthService,
+    private readonly jwtService: JwtService,
   ) { }
   //登录
   async login(createUserDto: UserLogin) {
@@ -44,10 +37,17 @@ export class UserService {
       data: {
         lastLoginAt: new Date(), //最后登录时间
       },
-      select: userSelect
+      select: UserSelect
     })
-    
-    return this.responseService.success(updateUser);
+    const token = this.authService.generateToken({
+      userId: updateUser.id,
+      name: updateUser.name,
+      email: updateUser.email
+    })
+    return this.responseService.success({
+      ...updateUser,
+      token
+    });
   }
   //注册 Primsa他所有的API都是异步的
   async register(createUserDto: UserRegister) {
@@ -83,8 +83,38 @@ export class UserService {
     //3. 创建用户 默认他是把所有的值全部返回包括密码 排除掉密码
     const newUser = await this.prisma.user.create({
       data,
-      select:userSelect
+      select: UserSelect
     })
-    return this.responseService.success(newUser);
+    const token = this.authService.generateToken({
+      userId: newUser.id,
+      name: newUser.name,
+      email: newUser.email
+    })
+    return this.responseService.success({
+      ...newUser,
+      token
+    });
+  }
+
+  async refreshToken(createUserDto: Omit<Token, "accessToken">) {
+    try {
+      //1. 验证refreshToken是否有效
+      const decoded = this.jwtService.verify<TokenPayload>(createUserDto.refreshToken);
+      //2. 查询用户信息分辨是否伪造payload
+      const user = await this.prisma.user.findUnique({
+        where: {
+          id: decoded.userId, //查询用户ID
+        }
+      })
+      if (!user) {
+        return this.responseService.error(null, '用户不存在');
+      }
+      //3. 生成新的token
+      const token = this.authService.generateToken({ userId: user.id, name: user.name, email: user.email });
+      //4. 返回新的token
+      return this.responseService.success(token);
+    } catch (error) {
+      return this.responseService.error(null, 'refreshToken已过期或无效');
+    }
   }
 }

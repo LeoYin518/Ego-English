@@ -28,3 +28,9 @@ export type Token = {
 export type WebResultUser = ResultUser & {
     token: Token
 }
+
+// token 的载荷
+export type TokenPayload = Pick<User, 'name' | 'email'> & { userId: User['id'] }
+// refreshToken 的载荷
+export type RefreshTokenPayload = TokenPayload & { tokenType: 'refresh' | 'access' }
+
