@@ -6,6 +6,9 @@ export interface User {
     address?: string | null; // 地址
     password: string; // 密码
     avatar?: string | null; // 头像
+    bio?: string| null; // 签名
+    isTimingTask: boolean; // 是否开启定时任务
+    timingTaskTime: string; // 定时任务执行时间
     wordNumber: number; // 单词数量
     dayNumber: number; // 打卡天数
     createdAt: Date; // 创建时间
@@ -15,6 +18,13 @@ export interface User {
 
 //登录的类型
 export type UserLogin = Pick<User, 'phone' | 'password'>
+//更新用户的类型
+export type UserUpdate = Pick<User, 'name' | 'email' | 'address' | 'avatar' | 'bio' | 'isTimingTask' | 'timingTaskTime'>
+//头像返回类型
+export type AvatarResult = {
+    previewUrl: string; // 前端用 - 预览
+    databaseUrl: string;
+}
 //注册
 export type UserRegister = Pick<User, 'name' | 'phone' | 'email' | 'password'>
 //返回的类型,不包含密码

@@ -1,4 +1,4 @@
-import { Controller, Get, Query, UseGuards } from '@nestjs/common';
+import { Controller, Get, Query } from '@nestjs/common';
 import type { WordQuery } from '@en/common/word/index.js';
 import { WordBookService } from './word-book.service.js';
 

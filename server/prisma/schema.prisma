@@ -30,6 +30,9 @@ model User {
   address         String? // 地址
   password        String // 密码
   avatar          String? // 头像
+  bio             String? // 签名
+  isTimingTask    Boolean          @default(false) // 是否开启定时惹怒我
+  timingTaskTime  String           @default("00:00:00") // 定时任务执行时间，默认0点，每24小时执行一次
   wordNumber      Int              @default(0) // 单词数量
   dayNumber       Int              @default(0) // 打卡天数
   createdAt       DateTime         @default(now()) // 创建时间

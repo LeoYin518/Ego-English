@@ -2,6 +2,8 @@ import axios from 'axios'
 import { useUserStore } from '@/stores/user'
 import router from '@/router'
 import { refreshTokenApi } from './auth'
+import { ElMessage } from 'element-plus'
+export const uploadUrl = import.meta.env.DEV ? 'http://192.168.31.74:9000' : 'http://线上地址待定'
 
 export const timeout = 50000
 let isRefreshing = false;
@@ -29,6 +31,10 @@ serverApi.interceptors.request.use(config => {
 serverApi.interceptors.response.use(res => {
     return res.data
 }, async (error) => {
+    if (error.code === "ERR_NETWORK") {
+        ElMessage.error("网络异常，请检查网络是否异常")
+        return Promise.reject()
+    }
     if (error.response.status !== 401) {
         return Promise.reject(error)
     }
@@ -37,6 +43,7 @@ serverApi.interceptors.response.use(res => {
     const originRequest = error.config
     if (!accessToken || !refreshToken) {
         userStore.logout()
+        ElMessage.error("登录已过期，请登录")
         router.replace('/')
         return Promise.reject(error)
     }
@@ -56,6 +63,7 @@ serverApi.interceptors.response.use(res => {
             userStore.updateToken(newToken.data!)
         } else {
             userStore.logout()
+            ElMessage.error("登录已过期，请登录")
             router.replace('/')
             return Promise.reject(error)
         }
