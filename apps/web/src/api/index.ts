@@ -82,7 +82,7 @@ serverApi.interceptors.response.use(res => {
 // =======================================
 // AI 服务接口
 export const aiApi = axios.create({
-    baseURL: '/api/ai/v1',
+    baseURL: '/ai/v1',
     timeout,
 })
 

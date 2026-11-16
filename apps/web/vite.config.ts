@@ -16,6 +16,10 @@ export default defineConfig({
       '/api': {
         target: `http://localhost:${Config.ports.server}`,
         changeOrigin: true,
+      },
+      '/ai': {
+        target: `http://localhost:${Config.ports.ai}`,
+        changeOrigin: true,
       }
     }
   },
