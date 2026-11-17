@@ -5,9 +5,10 @@ import { UserModule } from './user/user.module.js';
 import { SharedModule } from '@libs/shared';
 import { WordBookModule } from './word-book/word-book.module.js';
 import { AuthModule } from './auth/auth.module.js';
+import { CourseModule } from './course/course.module.js';
 
 @Module({
-  imports: [UserModule, SharedModule, WordBookModule, AuthModule],
+  imports: [UserModule, SharedModule, WordBookModule, AuthModule, CourseModule],
   controllers: [AppController],
   providers: [AppService],
 })
