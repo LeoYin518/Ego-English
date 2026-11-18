@@ -55,6 +55,7 @@
               >
             </div>
             <button
+              @click="openPay(item)"
               type="button"
               class="mt-4 w-full py-2.5 rounded-xl text-sm font-medium text-indigo-600 border border-indigo-200 bg-white hover:bg-indigo-50 transition-colors cursor-pointer"
             >
@@ -64,20 +65,34 @@
         </article>
       </div>
     </div>
+    <CoursePay v-model="payVisible" :course="selectedCourse" />
   </div>
 </template>
 <script setup lang="ts">
 import { ref, onMounted } from "vue";
-import type { CourseList } from "@en/common/course";
+import type { Course, CourseList } from "@en/common/course";
 import { getCourseList } from "@/api/course";
 import { uploadUrl } from "@/api";
+import CoursePay from "./components/Pay.vue";
+import { useLogin } from "@/hooks/useLogin.ts";
+
+const { login } = useLogin();
+const payVisible = ref(false); // 控制弹框显示隐藏
+const selectedCourse = ref<Course | null>(null); // 选中的课程
 const list = ref<CourseList | null>([]);
 const getList = async () => {
   const res = await getCourseList();
   list.value = res.data;
 };
+// 封面拼接
 const imageSrc = (url: string) => {
   return uploadUrl + url;
+};
+// 打开支付对话框
+const openPay = async (course: Course) => {
+  await login();
+  payVisible.value = true;
+  selectedCourse.value = course;
 };
 onMounted(() => {
   getList();

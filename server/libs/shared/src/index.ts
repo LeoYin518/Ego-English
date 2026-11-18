@@ -6,3 +6,6 @@ export * from './prisma/prisma.module.js';
 
 export * from './response/response.service.js';
 export * from './response/response.module.js';
+
+export * from './pay/pay.service.js';
+export * from './pay/pay.module.js';
