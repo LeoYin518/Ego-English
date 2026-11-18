@@ -6,6 +6,7 @@ import * as nanoid from "nanoid";
 import dayjs from 'dayjs';
 import { ConfigService } from '@nestjs/config';
 import type { Request } from 'express';
+import { TradeStatus } from "@libs/shared/generated/prisma/enums.js"
 
 @Injectable()
 export class PayService {
@@ -23,16 +24,26 @@ export class PayService {
   }
 
   async create(createPayDto: CreatePayDto, user: TokenPayload) {
+    // 判断是否已经购买
+    const exists = await this.prisma.courseRecord.findFirst({
+      where: {
+        userId: user.userId,
+        courseId: createPayDto.courseId
+      }
+    });
+    if (exists) {
+      return this.response.error(null, '已经购买过了')
+    }
     const result = await this.prisma.$transaction(async (tx) => {
       // 1.创建订单，默认状态是未支付，支付宝交易号和支付时间需要等回调
       const outTradeNo = this.createTradeNo();
-      tx.paymentRecord.create({
+      await tx.paymentRecord.create({
         data: {
           userId: user.userId, // 登录用户ID
           outTradeNo: outTradeNo, // 订单编号
           amount: createPayDto.total_amount, // 支付金额
           subject: createPayDto.subject, // 支付主题
-          body: createPayDto.body, // 支付内容
+          body: JSON.stringify(createPayDto.body), // 支付内容
         }
       })
       // 2.调用支付宝 sdk 发起支付
@@ -42,7 +53,11 @@ export class PayService {
           out_trade_no: outTradeNo,
           total_amount: createPayDto.total_amount,
           subject: createPayDto.subject,
-          body: JSON.stringify(createPayDto.body),
+          // 这个参数可以自定义，传一些有意义的数据，这里是因为后续回调更新数据库需要这个两个ID
+          body: JSON.stringify({
+            courseId: createPayDto.courseId,
+            userId: user.userId
+          }),
           product_code: "FAST_INSTANT_TRADE_PAY", // 固定
           time_expire: expireTime.format('YYYY-MM-DD HH:mm:ss') // 注意这里不要写错，例如小写 dd
         },
@@ -59,8 +74,32 @@ export class PayService {
   }
 
   // 给支付宝返回，并非给前端返回
-  notify(req: Request) {
-    console.log('支付宝回调参数：', req.body)
+  async notify(req: Request) {
+    // 更新支付库 支付时间 + 支付宝交易号 + 支付状态
+    await this.prisma.$transaction(async (tx) => {
+      const { out_trade_no, trade_no, gmt_payment } = req.body
+      const { courseId, userId } = JSON.parse(req.body.body)
+      const payRecord = await tx.paymentRecord.update({
+        where: {
+          outTradeNo: out_trade_no
+        },
+        data: {
+          tradeNo: trade_no,
+          tradeStatus: TradeStatus.TRADE_SUCCESS,
+          sendPayTime: dayjs(gmt_payment).toDate() // 要求的类型是 Date,所以 toDate 一下
+        }
+      })
+      // 创建我的课程
+      await tx.courseRecord.create({
+        data: {
+          userId,
+          courseId,
+          isPurchased: true, // 是否购买
+          paymentRecordId: payRecord.id, // 支付记录 id，是为了方便查询的
+        }
+      })
+    })
+    // TODO 通知前端
     return true;
   }
 }
