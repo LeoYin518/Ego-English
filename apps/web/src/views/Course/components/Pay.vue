@@ -106,6 +106,7 @@ import { ref, defineProps, defineModel } from "vue";
 import { ElMessage } from "element-plus";
 import { uploadUrl } from "@/api";
 import type { CreatePayDto } from "@en/common/pay";
+import { createPay } from "@/api/pay";
 
 const modelValue = defineModel<boolean>("modelValue", { required: true });
 const isPay = ref(false); // 是否支付中
@@ -113,19 +114,31 @@ const timeExpire = ref(0); // 支付剩余时间
 const props = defineProps<{
   course: Course | null;
 }>();
+
 // 确认支付，调用支付接口
-const onConfirm = () => {
+const onConfirm = async () => {
   const body: CreatePayDto = {
     subject: props.course?.name || "",
     body: props.course?.description || "", // 自定义内容
     total_amount: props.course?.price || "",
     courseId: props.course?.id || "",
   };
+  const res = await createPay(body);
+  if (res.code === 200) {
+    isPay.value = true;
+    window.open(res.data?.payUrl, "_blank");
+    timeExpire.value = res.data!.timeExpire;
+  } else {
+    ElMessage.error(res.message);
+    isPay.value = false;
+  }
 };
 
 // 关闭弹框
 const close = () => {
   modelValue.value = false;
+  isPay.value = false;
+  timeExpire.value = 0;
 };
 
 // 倒计时结束，支付超时，提示用户重新支付
