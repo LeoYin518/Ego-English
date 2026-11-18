@@ -7,9 +7,10 @@ import { WordBookModule } from './word-book/word-book.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { CourseModule } from './course/course.module.js';
 import { PayModule } from './pay/pay.module.js';
+import { SocketModule } from './socket/socket.module.js';
 
 @Module({
-  imports: [UserModule, SharedModule, WordBookModule, AuthModule, CourseModule, PayModule],
+  imports: [UserModule, SharedModule, WordBookModule, AuthModule, CourseModule, PayModule, SocketModule],
   controllers: [AppController],
   providers: [AppService],
 })

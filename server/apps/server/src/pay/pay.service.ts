@@ -7,6 +7,7 @@ import dayjs from 'dayjs';
 import { ConfigService } from '@nestjs/config';
 import type { Request } from 'express';
 import { TradeStatus } from "@libs/shared/generated/prisma/enums.js"
+import { SocketGateway } from '../socket/socket.gateway.js';
 
 @Injectable()
 export class PayService {
@@ -15,6 +16,7 @@ export class PayService {
     private readonly payService: SharedPayService,
     private readonly configService: ConfigService,
     private readonly response: ResponseService,
+    private readonly socket: SocketGateway,
   ) { }
 
   // 创建订单号
@@ -98,8 +100,9 @@ export class PayService {
           paymentRecordId: payRecord.id, // 支付记录 id，是为了方便查询的
         }
       })
+      // SOCKET 通知前端关闭弹框
+      this.socket.emitPaymentSuccess(userId);
     })
-    // TODO 通知前端
     return true;
   }
 }
