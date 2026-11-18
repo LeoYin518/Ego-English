@@ -4,6 +4,7 @@ import router from '@/router'
 import { refreshTokenApi } from './auth'
 import { ElMessage } from 'element-plus'
 export const uploadUrl = import.meta.env.DEV ? 'http://192.168.31.74:9000' : 'http://线上地址待定'
+export const socketUrl = import.meta.env.DEV ? 'http://localhost:3000' : 'http://线上地址待定'
 
 export const timeout = 50000
 let isRefreshing = false;

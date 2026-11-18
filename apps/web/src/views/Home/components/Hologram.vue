@@ -61,7 +61,6 @@ const initThree = () => {
         const action = mixer!.clipAction(clip);
         action.play();
       });
-      console.log(`已播放 ${gltf.animations.length} 个动画`);
     }
   });
 

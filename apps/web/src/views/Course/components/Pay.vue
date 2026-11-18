@@ -102,12 +102,14 @@
 
 <script setup lang="ts">
 import type { Course } from "@en/common/course";
-import { ref, defineProps, defineModel } from "vue";
+import { ref, defineProps, defineModel, watch } from "vue";
 import { ElMessage } from "element-plus";
 import { uploadUrl } from "@/api";
 import type { CreatePayDto } from "@en/common/pay";
 import { createPay } from "@/api/pay";
+import { useSocket } from "@/hooks/useSocket";
 
+const { getSocket } = useSocket();
 const modelValue = defineModel<boolean>("modelValue", { required: true });
 const isPay = ref(false); // 是否支付中
 const timeExpire = ref(0); // 支付剩余时间
@@ -152,6 +154,21 @@ const tips = () => {
 const imageSrc = (url: string) => {
   return uploadUrl + url;
 };
+
+watch(modelValue, (newValue) => {
+  const socket = getSocket();
+  if (newValue) {
+    socket?.on("paymentSuccess", () => {
+      ElMessage.success({
+        message: "支付成功",
+        duration: 8000,
+      });
+      close();
+    });
+  } else {
+    socket?.off("paymentSuccess");
+  }
+});
 </script>
 
 <style scoped>
