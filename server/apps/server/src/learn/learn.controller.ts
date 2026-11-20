@@ -1,34 +1,23 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Param, UseGuards, Req } from '@nestjs/common';
 import { LearnService } from './learn.service.js';
-import { CreateLearnDto } from './dto/create-learn.dto.js';
-import { UpdateLearnDto } from './dto/update-learn.dto.js';
+import { AuthGuard } from '@libs/shared/auth/auth.guard.js';
+import type { Request } from 'express';
 
 @Controller('learn')
 export class LearnController {
-  constructor(private readonly learnService: LearnService) {}
+  constructor(private readonly learnService: LearnService) { }
 
-  @Post()
-  create(@Body() createLearnDto: CreateLearnDto) {
-    return this.learnService.create(createLearnDto);
+  @UseGuards(AuthGuard)
+  @Post('word/master') // 传入数组，都是单词 id
+  saveWordMaster(@Body() { wordIds }: { wordIds: string[] }, @Req() req: Request) {
+    const userId = req.user.userId;
+    return this.learnService.saveWordMaster(wordIds, userId);
   }
 
-  @Get()
-  findAll() {
-    return this.learnService.findAll();
-  }
-
-  @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.learnService.findOne(+id);
-  }
-
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updateLearnDto: UpdateLearnDto) {
-    return this.learnService.update(+id, updateLearnDto);
-  }
-
-  @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.learnService.remove(+id);
+  @UseGuards(AuthGuard)
+  @Get('word/:id')
+  getWordList(@Param('id') id: string, @Req() req: Request) {
+    const userId = req.user.userId;
+    return this.learnService.getWordList(id, userId);
   }
 }
