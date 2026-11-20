@@ -44,5 +44,20 @@ export const useUserStore = defineStore('user', () => {
   const logout = () => {
     user.value = null
   }
-  return { user, setUser, getUser, logout, getAccessToken, getRefreshToken, updateToken, updateUser, getUpdateUserInfo }
+  //更新用户学习的单词
+  const updateUserWordNumber = (wordNumber: number) => {
+    user.value!.wordNumber = wordNumber
+  }
+  return {
+    user,
+    setUser,
+    getUser,
+    logout,
+    getAccessToken,
+    getRefreshToken,
+    updateToken,
+    updateUser,
+    getUpdateUserInfo,
+    updateUserWordNumber,
+  }
 }, { persist: true }) //持久化存储localStorage

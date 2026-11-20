@@ -8,9 +8,10 @@ import { AuthModule } from './auth/auth.module.js';
 import { CourseModule } from './course/course.module.js';
 import { PayModule } from './pay/pay.module.js';
 import { SocketModule } from './socket/socket.module.js';
+import { LearnModule } from './learn/learn.module.js';
 
 @Module({
-  imports: [UserModule, SharedModule, WordBookModule, AuthModule, CourseModule, PayModule, SocketModule],
+  imports: [UserModule, SharedModule, WordBookModule, AuthModule, CourseModule, PayModule, SocketModule, LearnModule],
   controllers: [AppController],
   providers: [AppService],
 })
