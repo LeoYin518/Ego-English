@@ -6,11 +6,12 @@ import { JwtModule } from '@nestjs/jwt';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MinioModule } from './minio/minio.module.js';
 import { PayModule } from './pay/pay.module.js';
+import { EmailModule } from './email/email.module.js';
 
 @Global()
 @Module({
   providers: [SharedService],
-  exports: [SharedService, PrismaModule, ResponseModule, JwtModule, ConfigModule, MinioModule, PayModule],
+  exports: [SharedService, PrismaModule, ResponseModule, JwtModule, ConfigModule, MinioModule, PayModule, EmailModule],
   imports: [PrismaModule, ResponseModule,
     ConfigModule.forRoot({
       isGlobal: true,
@@ -26,7 +27,8 @@ import { PayModule } from './pay/pay.module.js';
       }),
     }),
     MinioModule,
-    PayModule
+    PayModule,
+    EmailModule
   ],
 })
 export class SharedModule { }

@@ -9,3 +9,6 @@ export * from './response/response.module.js';
 
 export * from './pay/pay.service.js';
 export * from './pay/pay.module.js';
+
+export * from './email/email.service.js'
+export * from './email/email.module.js'
