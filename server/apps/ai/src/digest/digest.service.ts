@@ -41,14 +41,14 @@ export class DigestService implements OnModuleInit {
                 tools: [this.queryTool()],
                 systemPrompt: '你是一个单词记忆助手，根据用户信息和单词记录，生成单词记忆报告',
             })
-            const result = await agent.invoke({
-                messages: [{ role: 'user', content: `查询用户信息,并且根据用户id关联单词记录表，查询出用户今天的单词记录,用户id: ${user.id}，过滤掉敏感信息` }]
-            })
-            const content = result.messages.at(-1)?.content // 取messages这个数组中的最后一个
-            if (content) {
-                const html = await marked.parse(content as string)
-                console.log(html)
-            }
+            // const result = await agent.invoke({
+            //     messages: [{ role: 'user', content: `查询用户信息,并且根据用户id关联单词记录表，查询出用户今天的单词记录,用户id: ${user.id}，过滤掉敏感信息` }]
+            // })
+            // const content = result.messages.at(-1)?.content // 取messages这个数组中的最后一个
+            // if (content) {
+            //     const html = await marked.parse(content as string)
+            //     console.log(html)
+            // }
         }
     }
 

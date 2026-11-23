@@ -7,6 +7,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MinioModule } from './minio/minio.module.js';
 import { PayModule } from './pay/pay.module.js';
 import { EmailModule } from './email/email.module.js';
+import { BullModule } from '@nestjs/bullmq';
 
 @Global()
 @Module({
@@ -28,7 +29,17 @@ import { EmailModule } from './email/email.module.js';
     }),
     MinioModule,
     PayModule,
-    EmailModule
+    EmailModule,
+    BullModule.forRootAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: (configService: ConfigService) => ({
+        connection: {
+          host: configService.get('REDIS_HOST'),
+          port: Number(configService.get('REDIS_PORT'),)
+        }
+      })
+    })
   ],
 })
 export class SharedModule { }

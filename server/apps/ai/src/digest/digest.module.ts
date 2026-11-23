@@ -1,7 +1,14 @@
 import { Module } from '@nestjs/common';
 import { DigestService } from './digest.service.js';
+import { BullModule } from '@nestjs/bullmq';
+import { digestQueueName } from './digest.queue.js';
 
 @Module({
-  providers: [DigestService]
+  providers: [DigestService],
+  imports: [
+    BullModule.registerQueue({
+      name: digestQueueName.name // 注册的消息队列的名称
+    })
+  ]
 })
-export class DigestModule {}
+export class DigestModule { }
