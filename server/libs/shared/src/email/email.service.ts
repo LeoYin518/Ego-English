@@ -19,7 +19,6 @@ export class EmailService implements OnModuleInit {
                 // accessToken: ""
             }
         })
-        this.sendEmail('yinzhengnan2021@163.com', 'test mail', 'Hello')
     }
 
     /**
