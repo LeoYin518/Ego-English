@@ -47,7 +47,7 @@ const initThree = () => {
 
   // ⏱️ 动画相关变量
   let mixer: THREE.AnimationMixer | null = null;
-  const clock = new THREE.Clock();
+  const clock = new THREE.Timer();
 
   // 📥 加载 3D 模型
   loader.load("/models/hologram/scene.gltf", (gltf) => {
