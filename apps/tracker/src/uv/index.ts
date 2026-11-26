@@ -1,6 +1,7 @@
-import type { UvDto } from "@en/common/tracker";
+import type { TrackerConfig, UvDto } from "@en/common/tracker";
 import FingerprintJS from '@fingerprintjs/fingerprintjs'
 import { UAParser } from 'ua-parser-js'
+import { reportFetch } from "@/report";
 
 // 获取浏览器、设备等信息
 export const getBrowserInfo = () => {
@@ -13,7 +14,7 @@ export const getBrowserInfo = () => {
 }
 
 // 获取浏览器指纹
-export const getFingerprint = async () => {
+export const getFingerprint = async (config: TrackerConfig) => {
     const browserInfo = getBrowserInfo()
     const fp = await FingerprintJS.load()
     const result = await fp.get()
@@ -24,6 +25,8 @@ export const getFingerprint = async () => {
         device: browserInfo.device,
     }
     // 将 body 上报给后端 
-    console.log(body)
+    let url = config.baseUrl + config.uv.api
+    const res = await reportFetch(url, body)
+    return res.data // 访客ID
 }
 

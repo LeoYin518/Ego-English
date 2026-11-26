@@ -1,7 +1,9 @@
-import type { PerformanceDto } from '@en/common/tracker';
+import type { PerformanceDto, TrackerConfig } from '@en/common/tracker';
 import { onINP, onCLS } from 'web-vitals'
+import { report } from '@/report';
 
-export const reportPerformance = async (visitorId: string) => {
+export const reportPerformance = async (visitorId: string, config: TrackerConfig) => {
+    const url = config.baseUrl + config.performance.api
     //FP 首次绘制时间 绘制任意一个像素点，或者任意一点内容就算一次FP
     //FCP 首次内容绘制时间 绘制任意内容渲染出来就算一次FCP
     let fp = 0; // 首次绘制时间（像素点）
@@ -41,9 +43,19 @@ export const reportPerformance = async (visitorId: string) => {
     onCLS((metric) => {
         cls = metric.value;
     }, { reportAllChanges: true });
+    // 推荐在页面卸载时发送报告
     window.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'hidden') {
-            console.log(fp, fcp, lcp, inp, cls)
+            const body: PerformanceDto = {
+                visitorId,
+                fp,
+                fcp,
+                lcp,
+                inp,
+                cls
+            }
+            report(url, body)
         }
+
     }, { once: true });
 }

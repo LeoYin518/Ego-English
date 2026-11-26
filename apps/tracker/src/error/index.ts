@@ -1,7 +1,9 @@
-import type { ErrorDto } from '@en/common/tracker';
+import type { ErrorDto, TrackerConfig } from '@en/common/tracker';
+import { report } from '@/report';
 
 
-export const reportError = (visitorId: string) => {
+export const reportError = (visitorId: string, config: TrackerConfig) => {
+    let url = config.baseUrl + config.error.api
     // 捕获全局的错误
     window.addEventListener('error', (e: ErrorEvent) => {
         const body: ErrorDto = {
@@ -11,6 +13,7 @@ export const reportError = (visitorId: string) => {
             stack: e.error.stack,
             url: e.filename,
         }
+        report(url, body)
     })
     // 捕获 Promise 的错误
     window.addEventListener('unhandledrejection', (e: PromiseRejectionEvent) => {
@@ -22,5 +25,6 @@ export const reportError = (visitorId: string) => {
             stack: isError ? e.reason.stack! : 'Promise Rejection',
             url: window.location.href,
         }
+        report(url, body)
     })
 }

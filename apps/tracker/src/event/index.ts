@@ -1,9 +1,11 @@
-import type { EventDto } from '@en/common/tracker';
+import type { EventDto, TrackerConfig } from '@en/common/tracker';
+import { report } from '@/report';
 
-export const reportEvent = (visitorId: string) => {
+export const reportEvent = (visitorId: string, config: TrackerConfig) => {
     const nodeName = 'BUTTON'
     const spanName = 'SPAN'
     const inputName = 'INPUT'
+    const url = config.baseUrl + config.event.api
     document.addEventListener('click', (e: MouseEvent) => {
         const target = e.target as HTMLElement
         const sendEvent = () => {
@@ -21,6 +23,7 @@ export const reportEvent = (visitorId: string) => {
                 },
                 url: window.location.href,
             }
+            report(url, body)
         }
         if (target.nodeName === nodeName) {
             sendEvent()
