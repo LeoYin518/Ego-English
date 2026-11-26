@@ -12,8 +12,17 @@
   "author": "",
   "license": "ISC",
   "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/tracker.js",
+      "require": "./dist/tracker.cjs",
+      "default": "./dist/tracker.js"
+    }
+  },
   "devDependencies": {
-    "vite": "^8.3.8"
+    "vite": "^8.3.8",
+    "vite-plugin-dts": "^5.1.2"
   },
   "dependencies": {
     "@en/common": "workspace:*",
