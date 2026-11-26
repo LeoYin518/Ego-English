@@ -1,0 +1,76 @@
+/* Specificity keeps Element Plus' later import from resetting the theme. */
+html:root {
+  --el-color-primary: var(--ui-primary);
+  --el-color-primary-dark-2: var(--ui-primary-press);
+  --el-color-primary-light-3: var(--ui-primary-soft);
+  --el-color-primary-light-5: var(--ui-primary-subdued);
+  --el-color-primary-light-7: color-mix(in srgb, var(--ui-primary) 20%, white);
+  --el-color-primary-light-8: color-mix(in srgb, var(--ui-primary) 12%, white);
+  --el-color-primary-light-9: var(--ui-primary-tint);
+  --el-text-color-primary: var(--ui-ink);
+  --el-text-color-regular: var(--ui-ink-secondary);
+  --el-text-color-secondary: var(--ui-ink-muted);
+  --el-text-color-placeholder: var(--ui-ink-muted);
+  --el-border-color: var(--ui-hairline);
+  --el-border-color-light: var(--ui-hairline);
+  --el-border-color-lighter: var(--ui-hairline);
+  --el-fill-color-light: var(--ui-canvas-soft);
+  --el-bg-color: var(--ui-canvas);
+  --el-font-family: var(--ui-font);
+  --el-font-size-base: 15px;
+  --el-border-radius-base: var(--ui-radius-sm);
+  --el-box-shadow-light: var(--ui-shadow-2);
+}
+html .el-button {
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: var(--ui-radius-pill);
+  font-weight: 400;
+  transition: background-color var(--ui-motion), border-color var(--ui-motion), color var(--ui-motion);
+}
+html .el-button--primary {
+  --el-button-hover-bg-color: var(--ui-primary-deep);
+  --el-button-hover-border-color: var(--ui-primary-deep);
+  --el-button-active-bg-color: var(--ui-primary-press);
+  --el-button-active-border-color: var(--ui-primary-press);
+}
+html .el-input__wrapper, html .el-textarea__inner {
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: var(--ui-radius-sm);
+  box-shadow: 0 0 0 1px var(--ui-input-line) inset;
+  font-weight: 300;
+}
+html .el-input__wrapper.is-focus, html .el-textarea__inner:focus {
+  box-shadow: 0 0 0 1px var(--ui-primary) inset;
+}
+html .el-card { border-radius: var(--ui-radius-lg); color: var(--ui-ink); }
+html .el-card__header { padding: 24px; font-size: 18px; font-weight: 300; }
+html .el-card__body { padding: 24px; }
+html .el-tag { border-radius: var(--ui-radius-pill); font-weight: 400; }
+html .el-tag--primary {
+  --el-tag-bg-color: var(--ui-primary-tint);
+  --el-tag-border-color: transparent;
+  --el-tag-text-color: var(--ui-primary-deep);
+}
+html .el-checkbox { margin-right: 0; min-height: 40px; }
+html .el-checkbox__label { font-weight: 300; }
+html .el-popover.el-popper, html .el-message-box {
+  border-radius: var(--ui-radius-lg);
+  box-shadow: var(--ui-shadow-2);
+}
+html .el-tabs--card > .el-tabs__header .el-tabs__nav { border: 0; }
+html .el-tabs--card > .el-tabs__header .el-tabs__item {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--ui-ink-muted);
+  font-weight: 400;
+}
+html .el-tabs--card > .el-tabs__header .el-tabs__item.is-active {
+  color: var(--ui-primary);
+  border-bottom-color: var(--ui-primary);
+}
+html .el-pagination { font-feature-settings: "ss01", "tnum"; }
+@media (max-width: 767px) {
+  html .el-button { min-height: 44px; }
+}

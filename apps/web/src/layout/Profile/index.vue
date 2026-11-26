@@ -1,11 +1,11 @@
 <template>
   <section
-    class="w-80 overflow-hidden rounded-[14px] bg-linear-to-b from-white/95 to-slate-50/95 backdrop-blur"
+    class="profile-card w-80 overflow-hidden"
     aria-label="用户资料卡"
   >
     <div class="flex items-center gap-3 px-4 pb-3 pt-3.5">
       <div
-        class="grid size-11 shrink-0 place-items-center rounded-full border border-gray-200"
+        class="grid size-11 shrink-0 place-items-center rounded-full border border-hairline"
       >
         <img
           class="size-10 rounded-full object-cover"
@@ -18,14 +18,14 @@
         <div class="flex min-w-0 items-center gap-2">
           <div class="flex flex-col gap-1">
             <div
-              class="truncate text-sm font-extrabold leading-5 text-slate-900"
+              class="truncate text-sm font-normal leading-5 text-ink"
               :title="displayName"
             >
               {{ displayName }}
             </div>
             <div
               v-if="bio"
-              class="truncate text-xs leading-4 text-slate-500/90"
+              class="truncate text-xs leading-4 text-muted"
               :title="bio"
             >
               {{ bio }}
@@ -34,7 +34,7 @@
         </div>
         <div
           v-if="!isLoggedIn"
-          class="mt-1 text-xs leading-4 text-slate-500/90"
+          class="mt-1 text-xs leading-4 text-muted"
         >
           登录后可同步词库进度与打卡数据
         </div>
@@ -43,29 +43,29 @@
 
     <div class="grid grid-cols-2 gap-2.5 px-4 pb-3 pt-2" v-if="isLoggedIn">
       <div
-        class="rounded-xl border border-slate-900/5 bg-white/65 px-2.5 py-2.5"
+        class="profile-stat rounded-xl px-2.5 py-2.5"
       >
-        <div class="text-xs leading-4 text-slate-500/95">单词数量</div>
-        <div class="mt-1 text-lg font-black leading-[22px] text-slate-900">
+        <div class="text-xs leading-4 text-muted">单词数量</div>
+        <div class="mt-1 text-lg font-light leading-[22px] text-ink">
           {{ userStore?.getUser?.wordNumber ?? 0 }}
         </div>
       </div>
       <div
-        class="rounded-xl border border-amber-500/20 bg-amber-50/90 px-2.5 py-2.5"
+        class="profile-stat profile-stat--warm rounded-xl px-2.5 py-2.5"
       >
-        <div class="text-xs leading-4 text-slate-500/95">打卡天数</div>
-        <div class="mt-1 text-lg font-black leading-[22px] text-slate-900">
+        <div class="text-xs leading-4 text-muted">打卡天数</div>
+        <div class="mt-1 text-lg font-light leading-[22px] text-ink">
           {{ userStore?.getUser?.dayNumber ?? 0 }}
         </div>
       </div>
     </div>
 
     <div
-      class="flex gap-2.5 border-t border-slate-900/5 bg-white/75 px-4 pb-3.5 pt-3"
+      class="flex gap-2.5 border-t border-hairline bg-white/75 px-4 pb-3.5 pt-3"
     >
       <button
         v-if="!isLoggedIn"
-        class="h-9 flex-1 cursor-pointer rounded-[10px] border border-blue-600/25 bg-blue-600/10 text-[13px] font-extrabold text-blue-700 transition duration-150 hover:-translate-y-0.5 hover:shadow-[0_10px_16px_rgba(15,23,42,0.10)] active:translate-y-0 active:shadow-none motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:shadow-none"
+        class="profile-action ui-button ui-button--secondary flex-1"
         type="button"
         @click="loginHandle"
       >
@@ -73,14 +73,14 @@
       </button>
       <template v-else>
         <button
-          class="h-9 flex-1 cursor-pointer rounded-[10px] border border-slate-900/10 bg-white/90 text-[13px] font-extrabold text-slate-900/90 transition duration-150 hover:-translate-y-0.5 hover:shadow-[0_10px_16px_rgba(15,23,42,0.10)] active:translate-y-0 active:shadow-none motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:shadow-none"
+          class="profile-action ui-button ui-button--secondary flex-1"
           type="button"
           @click="gotoPath('/setting/index')"
         >
           个人资料
         </button>
         <button
-          class="h-9 flex-1 cursor-pointer rounded-[10px] border border-red-500/20 bg-red-500/10 text-[13px] font-extrabold text-red-700 transition duration-150 hover:-translate-y-0.5 hover:shadow-[0_10px_16px_rgba(15,23,42,0.10)] active:translate-y-0 active:shadow-none motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:hover:shadow-none"
+          class="profile-action profile-action--logout ui-button flex-1"
           type="button"
           @click="logoutHandle"
         >

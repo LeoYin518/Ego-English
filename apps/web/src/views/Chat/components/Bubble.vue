@@ -1,9 +1,9 @@
 <template>
-  <div class="flex-1 h-[750px] p-5 bg-purple-50 flex flex-col">
-      <div class="flex-1 overflow-y-auto">
+  <div class="chat-workspace flex-1 h-[750px] p-5 flex flex-col">
+      <div class="chat-messages flex-1 overflow-y-auto">
           <div v-for="(item, index) in list" :key="index">
               <div class="flex justify-end items-center  gap-4 mt-5 mb-5 mr-5" v-if="item.role === 'human'">
-                  <div class="text-sm text-white max-w-[80%] rounded-lg p-2 bg-blue-500 shadow-md">
+                  <div class="human-message text-sm text-white max-w-[80%] rounded-lg p-2">
                       {{ item.content }}
                   </div>
                   <div>
@@ -13,21 +13,21 @@
               <div class="flex justify-start items-center gap-4 mt-5 mb-5" v-else>
                   <div> <el-avatar :size="35">AI</el-avatar></div>
                   <div>
-                      <div v-if="item.role === 'ai' && item.reasoning" class="text-[12px] text-gray-500 max-w-[80%] p-2">
+                      <div v-if="item.role === 'ai' && item.reasoning" class="text-[12px] text-muted max-w-[80%] p-2">
                           {{ item.reasoning }}
                       </div>
                       <div v-if="item.role === 'ai' && item.content !== ''"
-                          class="text-sm text-gray-700 max-w-[80%] bg-white rounded-lg mt-2 deepseek-markdown"
+                          class="text-sm text-ink-secondary max-w-[80%] bg-white rounded-lg mt-2 deepseek-markdown"
                           v-html="parseMarkdown(item.content)" />
                   </div>
               </div>
           </div>
           <div ref="chatRef"></div>
       </div>
-      <div class="flex p-5 border-t border-gray-200 box-border flex-col gap-3">
+      <div class="chat-composer flex p-5 border-t border-hairline box-border flex-col gap-3">
           <!-- 功能选项 -->
           <div class="flex items-center gap-3">
-              <div class="flex items-center gap-1 px-3 py-1 rounded-full text-xs cursor-pointer transition-all border"
+              <div class="chat-option flex items-center gap-1 px-3 py-1 rounded-full text-xs cursor-pointer transition-all border"
                   :class="deepThink
                       ? 'bg-purple-100 border-purple-400 text-purple-700'
                       : 'bg-gray-100 border-gray-200 text-gray-500 hover:bg-gray-200'"
@@ -35,7 +35,7 @@
                   <span>🧠</span>
                   <span>深度思考</span>
               </div>
-              <div class="flex items-center gap-1 px-3 py-1 rounded-full text-xs cursor-pointer transition-all border"
+              <div class="chat-option flex items-center gap-1 px-3 py-1 rounded-full text-xs cursor-pointer transition-all border"
                   :class="webSearch
                       ? 'bg-blue-100 border-blue-400 text-blue-700'
                       : 'bg-gray-100 border-gray-200 text-gray-500 hover:bg-gray-200'"

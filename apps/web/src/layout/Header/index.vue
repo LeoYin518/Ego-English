@@ -1,19 +1,19 @@
 <template>
   <header
-    class="flex items-center h-20 border-b border-gray-200 justify-center sticky top-0 bg-white z-10"
+    class="site-header flex items-center h-20 border-b border-hairline justify-center sticky top-0 bg-white z-10"
   >
-    <div class="w-[1200px] mx-auto flex items-center justify-between">
+    <div class="site-header-inner page-shell flex items-center justify-between">
       <div
-        class="text-2xl font-bold bg-indigo-700 text-white rounded-[10px] px-2 py-1 w-10 flex items-center justify-center h-10"
+        class="brand-mark text-2xl font-normal bg-brand text-white rounded-[10px] px-2 py-1 w-10 flex items-center justify-center h-10"
       >
         E
       </div>
-      <div class="text-2xl font-bold">English App</div>
+      <div class="brand-wordmark text-2xl font-light">English App</div>
       <template v-for="route in routes" :key="route.path">
         <div
           @click="gotoPath(route.path)"
           :class="isActive(route.path)"
-          class="flex items-center gap-2 cursor-pointer rounded-[10px] px-2 py-1"
+          class="site-nav-item flex items-center gap-2 cursor-pointer rounded-[10px] px-2 py-1"
         >
           <el-icon>
             <component :is="route.icon" />
@@ -22,32 +22,32 @@
         </div>
       </template>
       <div
-        class="flex items-center gap-2 bg-blue-200 text-blue-700 rounded-full px-2 py-1"
+        class="nav-counter flex items-center gap-2 rounded-full px-2 py-1"
       >
         <el-icon>
           <Sunny />
         </el-icon>
-        <span class="font-bold text-sm">{{
+        <span class="font-light text-sm">{{
           userStore.getUser?.wordNumber ?? 0
         }}</span>
       </div>
       <div
-        class="flex items-center gap-2 bg-amber-200 text-amber-700 rounded-full px-2 py-1"
+        class="nav-counter nav-counter--warm flex items-center gap-2 rounded-full px-2 py-1"
       >
         <el-icon>
           <Star />
         </el-icon>
-        <span class="font-bold text-sm">{{
+        <span class="font-light text-sm">{{
           userStore.getUser?.dayNumber ?? 0
         }}</span>
       </div>
       <el-popover :width="340">
         <template #reference>
           <div
-            class="flex items-center gap-2 border-l cursor-pointer border-gray-200 pl-4"
+            class="nav-profile flex items-center gap-2 border-l cursor-pointer border-hairline pl-4"
           >
             <img class="w-10 h-10 rounded-full ml-2 mr-2" :src="avatar" />
-            <span class="text-sm font-bold">{{
+            <span class="text-sm font-light">{{
               userStore.getUser?.name ?? "游客"
             }}</span>
           </div>

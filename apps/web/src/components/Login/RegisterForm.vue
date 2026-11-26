@@ -1,7 +1,7 @@
 <template>
   <div class="mb-8">
-    <h1 class="text-3xl font-bold text-gray-800 mb-2">欢迎注册</h1>
-    <p class="text-gray-500 text-sm">请填写以下信息以完成注册</p>
+    <h1 class="page-title text-3xl font-light text-ink mb-2">欢迎注册</h1>
+    <p class="text-muted text-sm">请填写以下信息以完成注册</p>
   </div>
   <el-form
     ref="formRef"
@@ -54,7 +54,7 @@
       <el-button
         type="primary"
         size="large"
-        class="w-full h-12 text-base font-semibold bg-linear-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 border-0"
+        class="w-full h-12 text-base font-normal"
         @click="handleRegister"
       >
         注册

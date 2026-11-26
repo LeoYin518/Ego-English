@@ -1,86 +1,86 @@
 <template>
-  <div class="w-[1200px] mx-auto mt-10 pb-30">
+  <div class="home-page page-shell mx-auto pb-30">
     <!-- 🎯 背景区域 -->
-    <div class="relative flex justify-between rounded-[20px] p-9">
+    <div class="home-hero relative flex justify-between">
       <div
-        class="absolute inset-0 bg-linear-to-r from-gray-900 via-gray-900 to-gray-900/70 rounded-[20px]"
+        class="hero-backdrop absolute inset-0"
       />
-      <div class="relative z-8 p-8">
+      <div class="hero-copy relative z-8">
         <span
-          class="text-white text-1xl bg-indigo-500/20 rounded-[100px] px-4 py-2"
+          class="hero-eyebrow rounded-full"
           >坚持5天打卡学习</span
         >
-        <div class="text-2xl font-bold pt-8 text-l text-indigo-500">
+        <div class="hero-title pt-8">
           通过跟AI对话，提高你的英语水平
         </div>
-        <div class="text-1xl font-bold pt-5 text-gray-300">
+        <div class="hero-description pt-5 text-ink-secondary">
           超1000000学员的选择，提升您的英语能力
         </div>
         <div class="flex items-center gap-2 pt-10">
           <button
             @click="showLogin"
-            class="bg-indigo-700 text-white rounded-[100px] px-4 py-2 cursor-pointer text-sm block w-30 h-10"
+            class="ui-button ui-button--primary"
           >
             立即学习
           </button>
           <button
-            class="bg-indigo-700 text-white rounded-[100px] px-4 py-2 cursor-pointer text-sm block w-30 h-10"
+            class="ui-button ui-button--secondary"
           >
             查看课程
           </button>
         </div>
       </div>
-      <div class="relative z-8 p-8">
+      <div class="hero-visual relative z-8">
         <Hologram />
       </div>
     </div>
 
     <!-- 📖 描述区域 -->
-    <div class="rounded-[20px] p-10 text-center">
-      <div class="text-2xl text-why font-bold text-gray-800">
+    <div class="home-intro text-center">
+      <div class="section-title text-2xl text-why font-light text-ink">
         为什么选择我们?
       </div>
-      <div class="text-1xl text-why-content font-bold text-gray-600 mt-4">
+      <div class="text-1xl text-why-content font-light text-ink-secondary mt-4">
         我们经过科学的验证，AI学习英语的效果比传统学习方式更好，更高效。
       </div>
     </div>
 
     <!-- 📊 数据统计区域 -->
-    <div class="mt-16 py-12 flex items-center justify-between">
+    <div class="home-stats flex items-center justify-between">
       <template v-for="(item, index) in stats" :key="item.label">
         <div class="flex-1 text-center">
           <div class="flex items-baseline justify-center gap-1">
-            <span class="text-4xl font-bold text-gray-800 stat-number">{{
+            <span class="text-4xl font-light text-ink stat-number">{{
               item.value
             }}</span>
-            <span class="text-2xl font-bold text-indigo-500">{{
+            <span class="text-2xl font-light text-brand">{{
               item.suffix
             }}</span>
           </div>
-          <div class="text-gray-500 mt-2">{{ item.label }}</div>
+          <div class="text-muted mt-2">{{ item.label }}</div>
         </div>
-        <div v-if="index < stats.length - 1" class="w-px h-16 bg-gray-200" />
+        <div v-if="index < stats.length - 1" class="w-px h-16 bg-hairline" />
       </template>
     </div>
 
     <!-- ✨ 核心优势区域 -->
-    <div class="relative text-center py-8 mb-6">
+    <div class="home-features-heading relative text-center py-8 mb-6">
       <!-- 装饰性光晕背景 -->
       <div
-        class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-indigo-200/30 rounded-full blur-3xl"
+        class="feature-glow"
       />
       <div class="relative z-10 text-intro">
         <span
-          class="inline-block text-core px-4 py-1.5 bg-indigo-100 text-indigo-600 text-sm font-medium rounded-full mb-4"
+          class="inline-block text-core px-4 py-1.5 bg-brand-tint text-brand text-sm font-medium rounded-full mb-4"
           >✨ 核心优势</span
         >
         <div
-          class="text-3xl font-bold core-title bg-linear-to-r from-gray-800 via-indigo-700 to-indigo-500 bg-clip-text text-transparent"
+          class="section-title text-3xl font-light core-title text-ink"
         >
           重新定义英语学习方式
         </div>
         <div
-          class="text-base text-gray-500 mt-4 mx-auto core-content leading-relaxed"
+          class="text-base text-muted mt-4 mx-auto core-content leading-relaxed"
         >
           融合前沿 AI
           技术与语言学研究，打造沉浸式学习体验，让每一分钟的学习都更有价值
@@ -96,30 +96,30 @@
       <div
         v-for="(item, index) in abouts"
         :key="item.title"
-        class="about-card group relative overflow-hidden rounded-[24px] p-8 cursor-pointer transition-all duration-500 hover:-translate-y-2 bg-white border border-gray-200 hover:border-indigo-300 hover:shadow-xl hover:shadow-indigo-500/10"
+        class="about-card group relative overflow-hidden p-8 bg-white border border-hairline"
         :style="{ animationDelay: `${index * 100}ms` }"
       >
         <!-- 装饰性背景图案 -->
         <div
-          class="absolute -right-8 -top-8 w-32 h-32 bg-indigo-100 rounded-full blur-2xl group-hover:scale-150 group-hover:bg-indigo-200 transition-all duration-700"
+          class="feature-decoration"
         />
         <div
-          class="absolute -left-4 -bottom-4 w-24 h-24 bg-indigo-50 rounded-full"
+          class="feature-decoration"
         />
 
         <!-- 图标区域 -->
         <div
-          class="relative z-10 w-16 h-16 bg-indigo-100 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 group-hover:bg-indigo-200 transition-all duration-300"
+          class="feature-icon relative z-10 flex items-center justify-center mb-6"
         >
           {{ item.icon }}
         </div>
 
         <!-- 内容区域 -->
         <div class="relative z-10">
-          <div class="text-xl font-bold text-gray-800 mb-3">
+          <div class="text-xl font-light text-ink mb-3">
             {{ item.title }}
           </div>
-          <div class="text-sm text-gray-500 leading-relaxed">
+          <div class="text-sm text-muted leading-relaxed">
             {{ item.content }}
           </div>
         </div>

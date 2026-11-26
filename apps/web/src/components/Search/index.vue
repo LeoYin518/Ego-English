@@ -1,17 +1,17 @@
 <template>
   <div
     v-if="isShow"
-    class="fixed inset-0 w-full h-full z-40 bg-black opacity-30 blur-sm"
+    class="search-backdrop fixed inset-0 w-full h-full z-40"
   />
   <Transition name="fade">
-    <div v-if="isShow" class="fixed inset-0 shadow-lg z-50 p-30 pt-20">
+    <div v-if="isShow" class="search-overlay fixed inset-0 z-50 p-30 pt-20">
       <div
         :class="
           wordList.length > 0
             ? 'rounded-tr-[10px] rounded-tl-[10px]'
             : 'rounded-[10px]'
         "
-        class="flex items-center gap-2 shadow-lg w-1/2 mx-auto p-3 bg-white"
+        class="search-field flex items-center gap-2 w-1/2 mx-auto p-3 bg-white"
       >
         <el-icon size="20">
           <Search />
@@ -26,20 +26,20 @@
       </div>
       <div
         v-if="wordList.length > 0"
-        class="w-1/2 mx-auto max-h-[500px] border-t border-gray-200 overflow-y-auto"
+        class="search-results w-1/2 mx-auto max-h-[500px] border-t border-hairline overflow-y-auto"
       >
         <div
           @click="copyWord(item.word)"
           v-for="item in wordList"
           :key="item.id"
-          class="bg-white hover:bg-blue-50 text-gray-800 p-4 cursor-pointer shadow-sm hover:shadow-md"
+          class="bg-white hover:bg-brand-tint text-ink p-4 cursor-pointer shadow-sm hover:shadow-md"
         >
-          <div class="text-sm font-semibold text-blue-600 mb-1">
+          <div class="text-sm font-normal text-brand mb-1">
             {{ item.word }}
           </div>
           <div
             v-html="item.translation"
-            class="text-sm text-gray-700 mb-1 overflow-hidden line-clamp-2"
+            class="text-sm text-ink-secondary mb-1 overflow-hidden line-clamp-2"
           />
         </div>
       </div>

@@ -1,19 +1,19 @@
 <template>
   <div
-    class="w-300 mx-auto mt-5 not-first:bg-linear-to-br from-blue-50 to-indigo-50 rounded-lg p-20 shadow-lg"
+    class="wordbook-page page-shell mx-auto mt-5 p-8"
   >
-    <div class="h-20">
+    <div class="wordbook-heading h-20">
       <div class="flex items-center gap-2">
         <el-icon color="#2563EB" size="20">
           <Reading />
         </el-icon>
-        <span class="text-2xl font-bold text-gray-800">词库列表</span>
+        <span class="page-title text-2xl font-light text-ink">词库列表</span>
       </div>
-      <div class="text-sm text-gray-600">
+      <div class="text-sm text-ink-secondary">
         词典来源：牛津、柯林斯、BNC、FRQ、高考、中考、GRE、TOEFL、IELTS、大学英语六级、大学英语四级、考研
       </div>
     </div>
-    <div class="flex items-center mb-10 gap-2">
+    <div class="wordbook-filters flex items-center mb-10 gap-2">
       <el-input
         @keyup.enter="searchWord"
         class="mr-10"
@@ -32,31 +32,31 @@
         >搜索</el-button
       >
     </div>
-    <div class="grid grid-cols-3 gap-2">
+    <div class="wordbook-grid grid grid-cols-3 gap-6">
       <div
-        class="bg-white hover:bg-blue-50 border border-blue-200 text-gray-800 rounded-[10px] p-4 cursor-pointer transition-all duration-200 shadow-sm hover:shadow-md h-[220px]"
+        class="word-card bg-white border border-hairline text-ink p-6"
         v-for="item in list"
         :key="item.id"
       >
         <div class="">
-          <div class="text-sm font-semibold text-blue-600 mb-1">
+          <div class="word-title text-sm font-normal text-ink mb-1">
             {{ item.word }}
           </div>
-          <div class="text-sm text-gray-500 mb-1 flex items-center gap-2">
+          <div class="text-sm text-muted mb-1 flex items-center gap-2">
             {{ item.phonetic }}
             <el-icon size="18" color="#2563EB" @click="playAudio(item.word)">
               <VideoPlay />
             </el-icon>
           </div>
-          <div class="text-sm text-gray-700 mb-1 overflow-hidden line-clamp-2">
+          <div class="text-sm text-ink-secondary mb-1 overflow-hidden line-clamp-2">
             {{ item.definition }}
           </div>
           <div
             v-html="item.translation"
-            class="text-sm text-gray-600 mb-1 overflow-hidden line-clamp-2"
+            class="text-sm text-ink-secondary mb-1 overflow-hidden line-clamp-2"
           ></div>
           <div
-            class="text-sm text-gray-600 mt-3 flex items-center gap-2 flex-wrap"
+            class="text-sm text-ink-secondary mt-3 flex items-center gap-2 flex-wrap"
           >
             <el-tag v-if="item.gk" type="primary" size="small">高考</el-tag>
             <el-tag v-if="item.zk" type="primary" size="small">中考</el-tag>

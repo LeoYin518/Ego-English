@@ -1,5 +1,5 @@
 <template>
-  <div class="w-300 mx-auto flex mt-10">
+  <div class="chat-page page-shell mx-auto flex mt-10">
     <Conversations @onGetRole="getRole" />
     <Bubble :list="list" @onSendMessage="sendMessage" />
   </div>

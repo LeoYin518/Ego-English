@@ -1,0 +1,36 @@
+/* DESIGN.md is the source of truth. Keep brand values in this file. */
+@font-face {
+  font-family: Inter;
+  src: url("../fonts/InterVariable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --ui-font: sohne-var, Inter, "SF Pro Display", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --ui-primary: #533afd;
+  --ui-primary-deep: #4434d4;
+  --ui-primary-press: #2e2b8c;
+  --ui-primary-soft: #665efd;
+  --ui-primary-subdued: #b9b9f9;
+  --ui-primary-tint: color-mix(in srgb, var(--ui-primary) 6%, white);
+  --ui-navy: #1c1e54;
+  --ui-ink: #0d253d;
+  --ui-ink-secondary: #273951;
+  --ui-ink-muted: #64748d;
+  --ui-canvas: #fff;
+  --ui-canvas-soft: #f6f9fc;
+  --ui-canvas-cream: #f5e9d4;
+  --ui-hairline: #e3e8ee;
+  --ui-input-line: #a8c3de;
+  --ui-radius-xs: 4px;
+  --ui-radius-sm: 6px;
+  --ui-radius-md: 8px;
+  --ui-radius-lg: 12px;
+  --ui-radius-xl: 16px;
+  --ui-radius-pill: 9999px;
+  --ui-shadow-1: 0 1px 3px rgb(0 55 112 / 8%);
+  --ui-shadow-2: 0 8px 24px rgb(0 55 112 / 8%), 0 2px 6px rgb(0 55 112 / 4%);
+  --ui-motion: 180ms ease;
+}
