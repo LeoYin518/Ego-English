@@ -3,12 +3,23 @@
     class="site-header flex items-center h-20 border-b border-hairline justify-center sticky top-0 bg-white z-10"
   >
     <div class="site-header-inner page-shell flex items-center justify-between">
-      <div
-        class="brand-mark text-2xl font-normal bg-brand text-white rounded-[10px] px-2 py-1 w-10 flex items-center justify-center h-10"
-      >
-        E
+      <div class="brand-lockup" aria-label="English App">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path
+            class="brand-mark-page"
+            d="M5 11.5C11.5 11.5 16.5 14 20 18.5V32C16 27.7 11 25.5 5 25.5V11.5Z"
+          />
+          <path
+            class="brand-mark-wing"
+            d="M20 18.5C24.5 10.5 30 6.5 36 5C35 15 29.5 23.5 20 28V18.5Z"
+          />
+          <path
+            class="brand-mark-fold"
+            d="M23 29C27.5 25 31 22.8 35.5 22V28C30.5 28.3 26.3 30 23 32V29Z"
+          />
+        </svg>
+        <span class="brand-wordmark">English <span>App</span></span>
       </div>
-      <div class="brand-wordmark text-2xl font-light">English App</div>
       <template v-for="route in routes" :key="route.path">
         <div
           @click="gotoPath(route.path)"

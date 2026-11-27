@@ -2,17 +2,19 @@
   <div
     class="conversation-sidebar p-5 w-[256px] border-r border-hairline"
   >
-    <div
+    <button
+      type="button"
       @click="changeActive(value)"
+      :aria-pressed="active === value.id"
       :class="{ 'bg-purple-300': active === value.id }"
-      class="conversation-item rounded-[5px] p-2 transition-all duration-300"
+      class="conversation-item"
       v-for="value in chatMode"
       :key="value.id"
     >
-      <div class="text-sm cursor-pointer p-2 px-4 text-ink-secondary">
+      <span class="conversation-label">
         {{ value.label }}
-      </div>
-    </div>
+      </span>
+    </button>
   </div>
 </template>
 

@@ -45,8 +45,13 @@
 /* Navigation: dynamic state classes originate in the existing script. */
 .site-header { background: rgb(255 255 255 / 94%); backdrop-filter: blur(16px); }
 .site-header-inner { gap: 16px; }
-.brand-mark { flex-shrink: 0; border-radius: var(--ui-radius-lg); background: var(--ui-primary); }
-.brand-wordmark { font-size: 22px; letter-spacing: -.64px; white-space: nowrap; }
+.brand-lockup { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.brand-mark { display: block; width: 40px; height: 40px; flex-shrink: 0; }
+.brand-mark-page { fill: var(--ui-ink); }
+.brand-mark-wing { fill: var(--ui-primary); }
+.brand-mark-fold { fill: var(--ui-primary-soft); }
+.brand-wordmark { color: var(--ui-ink); font-size: 21px; font-weight: 600; letter-spacing: -.7px; white-space: nowrap; }
+.brand-wordmark > span { color: var(--ui-ink-muted); font-weight: 400; }
 .site-nav-item {
   min-height: 40px;
   padding: 8px 12px;
@@ -94,10 +99,8 @@
   flex: 0 1 45%;
   min-width: 0;
   padding: 24px 0;
-  border: 1px solid rgb(255 255 255 / 24%);
-  border-radius: var(--ui-radius-xl);
-  background: var(--ui-navy);
-  box-shadow: var(--ui-shadow-1);
+  /* The transparent WebGL canvas shares the hero's continuous surface. */
+  background: transparent;
   overflow: hidden;
 }
 .hero-visual canvas {
@@ -164,14 +167,41 @@
 .settings-page .el-form-item:last-child { margin-bottom: 0; }
 .settings-page .el-upload .el-button { color: var(--ui-primary); background: white; }
 
-/* Chat: dark product navigation, quiet white conversation surface. */
+/* Chat: neutral navigation, white workspace, restrained brand accents. */
 .chat-page { border: 1px solid var(--ui-hairline); border-radius: var(--ui-radius-xl); overflow: hidden; box-shadow: var(--ui-shadow-2); margin-bottom: 40px; }
-.conversation-sidebar { flex-shrink: 0; padding: 24px 16px; background: var(--ui-navy); border-color: transparent; }
-.conversation-item { margin-bottom: 8px; border-radius: var(--ui-radius-md); background: transparent; }
-.conversation-item > div { padding: 8px 12px; color: rgb(255 255 255 / 72%); }
-.conversation-item:hover { background: rgb(255 255 255 / 8%); }
-.conversation-item.bg-purple-300 { background: rgb(255 255 255 / 14%); }
-.conversation-item.bg-purple-300 > div { color: white; }
+.conversation-sidebar { flex-shrink: 0; padding: 24px 16px; background: var(--ui-sidebar-surface); border-color: var(--ui-sidebar-line); }
+.conversation-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  margin-bottom: 8px;
+  padding: 12px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius-md);
+  background: transparent;
+  color: var(--ui-ink-secondary);
+  text-align: left;
+  transition: background-color var(--ui-motion), border-color var(--ui-motion), color var(--ui-motion);
+}
+.conversation-label { font-size: 14px; font-weight: 400; line-height: 1.5; overflow-wrap: anywhere; }
+.conversation-item:hover { background: var(--ui-sidebar-hover); color: var(--ui-ink); }
+.conversation-item:active { background: var(--ui-sidebar-line); }
+.conversation-item.bg-purple-300 { background: var(--ui-canvas); border-color: var(--ui-sidebar-line); color: var(--ui-primary-deep); box-shadow: var(--ui-shadow-1); }
+.conversation-item.bg-purple-300::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  width: 3px;
+  height: 16px;
+  border-radius: var(--ui-radius-pill);
+  background: var(--ui-primary);
+  transform: translateY(-50%);
+}
+.conversation-item.bg-purple-300 .conversation-label { font-weight: 500; }
+.conversation-item:focus-visible { outline-offset: 2px; }
 .chat-workspace { min-width: 0; padding: 24px; background: var(--ui-canvas); }
 .chat-messages { min-height: 0; scrollbar-width: thin; }
 .chat-messages > div > .flex > div:last-child { min-width: 0; }
@@ -235,7 +265,7 @@
   .site-header { height: auto; }
   .site-header-inner { flex-wrap: wrap; gap: 4px 8px; padding-block: 12px; }
   .site-header-inner::after { content: ""; flex-basis: 100%; order: 1; }
-  .brand-wordmark { margin-right: auto; }
+  .brand-lockup { gap: 6px; margin-right: auto; }
   .site-header .brand-mark { width: 32px; height: 32px; font-size: 20px; }
   .site-nav-item { order: 2; flex: 1 1 0; justify-content: center; min-height: 44px; padding-inline: 4px; }
   .nav-counter { gap: 4px; padding: 4px 6px; font-size: 12px; }
@@ -271,8 +301,8 @@
   .learn-page input { width: 28px; font-size: 20px; }
   .chat-page { margin-top: 24px; }
   .conversation-sidebar { width: 104px; padding: 16px 8px; }
-  .conversation-item { padding: 0; }
-  .conversation-item > div { padding: 12px 8px; font-size: 13px; }
+  .conversation-item { padding: 12px 8px; }
+  .conversation-label { font-size: 13px; }
   .chat-workspace { height: 70dvh; min-height: 440px; padding: 16px 12px; }
   .chat-messages .gap-4 { gap: 8px; margin-right: 0; }
   .chat-composer { padding-top: 16px; }
